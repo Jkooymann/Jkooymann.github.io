@@ -1,0 +1,240 @@
+/* =========================================================
+   Project 000 — structural stylesheet
+
+   This file is deliberately plain. It is the floor, not the
+   ceiling. It gives you a readable single column, a spacing
+   scale, and a visible focus ring, and it makes no other
+   decisions on your behalf.
+
+   That is not laziness. If this file shipped with a nice
+   typeface and a nice blue, several hundred students would
+   inherit the same nice typeface and the same nice blue, and
+   "use this template" would produce N identical sites. The
+   look is yours to decide. MAKE_IT_YOURS.md is where you
+   write down what you decided and why.
+
+   No build step, no framework, no dependencies. This works
+   today and it still works in 2030, which is the entire
+   point of choosing plain HTML for a portfolio.
+   ========================================================= */
+
+:root {
+  /* ---- The four decisions ----------------------------------
+     These are the tokens worth changing. Everything below the
+     token block is structure and you can mostly leave it.
+
+     1. TYPEFACE. The default is the system font stack: it
+        loads instantly, makes no network request, and looks
+        native everywhere. It is also what every unedited copy
+        of this template uses. Replacing it is a real choice
+        with a real cost (a webfont is a request, and a slow
+        one hurts your Lighthouse score). Decide on purpose.
+     ---------------------------------------------------------- */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+
+  /* 2. COLOR. Near-black on white. Deliberately unremarkable. */
+  --bg:    #ffffff;
+  --text:  #16161a;
+  --muted: #5c5c66;
+  --rule:  #e4e4e7;
+
+  /* 3. ACCENT. There is no default.
+     --accent is intentionally not defined here, so every
+     var(--accent, ...) below falls back to plain text color
+     and the page renders in monochrome. Nothing is broken and
+     nothing is interesting. There is no accent to passively
+     inherit, so picking one is a decision you have to make.
+
+     Add the line yourself, below this comment, alongside the
+     other color tokens:
+
+         --accent: #yourvalue;
+
+     Then decide where it is allowed to appear. MAKE_IT_YOURS.md
+     asks you to name the exact places, because an accent used
+     on everything is the same as no accent at all.
+
+     Check contrast before you commit to it. Anything you use
+     for body-size text needs 4.5:1 against --bg or your
+     Lighthouse accessibility score drops below the bar.
+     webaim.org/resources/contrastchecker
+  */
+
+  /* 4. LAYOUT. --measure is the maximum line length for
+     readable prose. Much past 40rem and the eye loses the
+     start of the next line. This assumes the single-column
+     archetype; the other three in LAYOUTS.md need different
+     structure, not just a different number here. */
+  --measure: 34rem;
+
+  /* Spacing scale. Use these rather than arbitrary values, so
+     the vertical rhythm stays consistent as you add sections. */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+}
+
+/* ---------- base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  /* Stops long URLs from blowing out the layout on phones. */
+  overflow-wrap: break-word;
+}
+
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+/* ---------- accessibility ----------
+   These four rules are not style. Do not delete them to make
+   the page look cleaner; the rubric checks for them and a
+   screen reader user notices immediately. */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: var(--space-1) var(--space-2);
+  background: var(--text);
+  color: var(--bg);
+  z-index: 10;
+}
+.skip-link:focus { left: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- structure ---------- */
+
+.site-header {
+  padding: var(--space-5) 0 var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+h1 {
+  margin: 0 0 var(--space-1);
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+h2 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+h3 {
+  margin: 0 0 var(--space-1);
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+p { margin: 0 0 var(--space-2); }
+
+.tagline { color: var(--muted); }
+
+a {
+  color: var(--accent, currentColor);
+  text-underline-offset: 2px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+/* ---------- projects ---------- */
+
+.project {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.project:last-of-type { border-bottom: none; }
+
+/* The claim is the line a reader's eye should land on first,
+   because a recruiter gives this page about thirty seconds.
+   Right now it is merely bold. Making it genuinely land is
+   your job and it is one of the places an accent earns its
+   keep. */
+.claim {
+  margin: 0 0 var(--space-1);
+  font-weight: 600;
+  color: var(--accent, inherit);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-1);
+}
+
+.tag {
+  font-size: 0.875rem;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  padding: 0.125rem 0.5rem;
+  white-space: nowrap;
+}
+
+.project-links {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.placeholder { color: var(--muted); }
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  margin-top: var(--space-5);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.site-footer p { margin: 0; }
+
+/* ---------- print ---------- */
+
+@media print {
+  .skip-link, .site-footer { display: none; }
+  body { color: #000; background: #fff; }
+}
+
+/* =========================================================
+   Below this line is yours.
+
+   Things the default deliberately does not do, any of which
+   would be a reasonable decision to make: a dark mode via
+   prefers-color-scheme, a webfont, a two-column or sidebar
+   layout, a type scale with more contrast between heading
+   and body, rules and borders with more character, an
+   accent that actually appears somewhere.
+
+   Add them here. Record what you chose in MAKE_IT_YOURS.md.
+   ========================================================= */

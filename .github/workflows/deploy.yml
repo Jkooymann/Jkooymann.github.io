@@ -1,0 +1,53 @@
+# Deploys this site to GitHub Pages on every push to main.
+#
+# You do not need to configure anything in this file. You do need
+# to set Settings -> Pages -> Source to "GitHub Actions" once, or
+# this workflow will run and then quietly deploy nothing.
+#
+# On the template repository itself this workflow is switched off,
+# because the template has no domain and nothing to publish. Your
+# copy has it on from the first push. If it is not running for you,
+# check the Actions tab for a banner offering to enable workflows.
+#
+# Using a workflow instead of "Deploy from a branch" also lifts
+# the 10-builds-per-hour Pages limit, which you will not hit, but
+# it means you never have to think about it.
+
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # lets you re-run it by hand from the Actions tab
+
+# Allow one deploy at a time. If you push twice quickly, the second
+# push waits rather than racing the first.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      # There is no build step. The whole repository IS the site.
+      # That is deliberate: a site with no build still works in
+      # four years when you have forgotten what it needed.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

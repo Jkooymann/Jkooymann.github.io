@@ -1,0 +1,68 @@
+# The TODO gate.
+#
+# This workflow is RED on a fresh copy of the template, and that is
+# correct. It is not broken and you have not done anything wrong.
+# It stays red until you have replaced every TODO marker in
+# index.html and answered every question in MAKE_IT_YOURS.md.
+#
+# It runs separately from the deploy workflow on purpose, so your
+# site still publishes while you are working. You want to be able
+# to see the real page at your real domain long before the copy is
+# finished.
+#
+# Green means the site is yours rather than the template's, which
+# is the one thing a reviewer cannot check automatically and the
+# one thing most likely to be skipped.
+
+name: Not the template anymore
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  todo-gate:
+    name: every TODO replaced (red until you finish)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: index.html has no placeholders left
+        run: |
+          if grep -n 'TODO' index.html; then
+            echo
+            echo "The lines above are still template placeholders."
+            echo "Each one marks something only you can write."
+            exit 1
+          fi
+          echo "No placeholders left in index.html."
+
+      - name: MAKE_IT_YOURS.md is filled in
+        run: |
+          if grep -n 'TODO' MAKE_IT_YOURS.md; then
+            echo
+            echo "MAKE_IT_YOURS.md still has unanswered questions."
+            echo "Four decisions: typeface, accent, layout, section order."
+            echo "Answering them is part of the deliverable."
+            exit 1
+          fi
+          echo "All decisions recorded."
+
+  accessibility-floor:
+    name: accessibility rules still present
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # These are the three things people delete while restyling,
+      # and all three cost you the Lighthouse score the rubric asks
+      # for. This job should stay green from the first commit.
+      - name: skip link, focus ring, and lang attribute survived
+        run: |
+          fail=0
+          grep -q 'class="skip-link"' index.html || { echo "The skip link is gone from index.html."; fail=1; }
+          grep -q '<html lang=' index.html        || { echo "The <html> lang attribute is gone."; fail=1; }
+          grep -q ':focus-visible' style.css      || { echo "The focus ring is gone from style.css."; fail=1; }
+          [ "$fail" -eq 0 ] && echo "Accessibility floor intact."
+          exit $fail
